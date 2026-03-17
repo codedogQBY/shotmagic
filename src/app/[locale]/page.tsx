@@ -1,3 +1,5 @@
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/landing/HeroSection";
 import PlatformCoverage from "@/components/landing/PlatformCoverage";
 import HowItWorks from "@/components/landing/HowItWorks";
@@ -8,12 +10,16 @@ import CTASection from "@/components/landing/CTASection";
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <PlatformCoverage />
-      <HowItWorks />
-      <TemplateShowcase />
-      <Comparison />
-      <CTASection />
+      <Header />
+      <main className="flex-1">
+        <HeroSection />
+        <PlatformCoverage />
+        <HowItWorks />
+        <TemplateShowcase />
+        <Comparison />
+        <CTASection />
+      </main>
+      <Footer />
     </>
   );
 }

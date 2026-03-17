@@ -1,189 +1,204 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useProjectStore } from "@/store/useProjectStore";
-import { devices } from "@/lib/devices/registry";
-import { gradients, gradientToCSS } from "@/lib/backgrounds/gradients";
 import { extractDominantColors } from "@/lib/backgrounds/colorExtractor";
+import {
+  Smartphone,
+  Tablet,
+  Laptop,
+  Globe,
+  Pipette,
+  Search,
+} from "lucide-react";
+
+const deviceButtons = [
+  { id: "iphone16", label: "iPhone", icon: Smartphone },
+  { id: "ipad", label: "iPad", icon: Tablet },
+  { id: "macbook", label: "MacBook", icon: Laptop },
+  { id: "browser", label: "Browser", icon: Globe },
+];
+
+const anglePresets = [
+  { label: "0°", value: 0 },
+  { label: "15°", value: 15 },
+  { label: "30°", value: 30 },
+  { label: "45°", value: 45 },
+];
+
+const gradientSwatches = [
+  { id: "g1", start: "#7C3AED", end: "#06B6D4", gradientId: "berry" },
+  { id: "g2", start: "#DC2626", end: "#F59E0B", gradientId: null },
+  { id: "g3", start: "#0F3443", end: "#34E89E", gradientId: null },
+  { id: "g4", start: "#1E1B4B", end: "#7C3AED", gradientId: null },
+  { id: "solid-dark", solid: "#0D0D1A" },
+  { id: "solid-white", solid: "#FFFFFF" },
+] as const;
 
 export default function RightPanel() {
   const t = useTranslations("workspace");
   const store = useProjectStore();
+  const [selectedAngle, setSelectedAngle] = useState(15);
+  const [activeSwatchId, setActiveSwatchId] = useState("g1");
 
   const handleAutoExtract = useCallback(async () => {
     if (!store.screenshot) return;
     const [start, end] = await extractDominantColors(store.screenshot);
     store.setCustomGradient(start, end);
+    setActiveSwatchId("auto");
   }, [store]);
 
   return (
-    <div className="w-72 border-l border-gray-200 bg-white overflow-y-auto flex-shrink-0">
-      {/* Device selector */}
-      <div className="p-4 border-b border-gray-100">
-        <h3 className="text-sm font-semibold text-gray-700 mb-3">
-          {t("deviceModel")}
-        </h3>
-        <div className="space-y-1">
-          {devices.map((d) => (
+    <div className="w-[280px] shrink-0 flex flex-col gap-3.5 bg-bg-panel border-l border-[#FFFFFF0A] p-3.5 overflow-y-auto">
+      {/* DEVICE */}
+      <span className="text-[10px] font-bold tracking-[1.5px] text-[#FFFFFF40]">
+        {t("panelDevice").toUpperCase()}
+      </span>
+      <div className="grid grid-cols-4 gap-2">
+        {deviceButtons.map((d) => {
+          const isActive = store.activeDeviceId === d.id;
+          const Icon = d.icon;
+          return (
             <button
               key={d.id}
               onClick={() => store.setActiveDevice(d.id)}
-              className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
-                store.activeDeviceId === d.id
-                  ? "bg-violet-50 text-violet-700 font-medium"
-                  : "text-gray-600 hover:bg-gray-50"
+              className={`flex flex-col items-center justify-center gap-0.5 h-11 rounded-[7px] transition-colors ${
+                isActive
+                  ? "bg-[#7C3AED20] border border-[#7C3AED60]"
+                  : "bg-[#FFFFFF06] hover:bg-[#FFFFFF0A]"
               }`}
             >
-              {d.name}
-              <span className="text-xs text-gray-400 ml-2">{d.type}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Text editing */}
-      <div className="p-4 border-b border-gray-100">
-        <h3 className="text-sm font-semibold text-gray-700 mb-3">
-          {t("panelText")}
-        </h3>
-        <div className="space-y-3">
-          <div>
-            <label className="text-xs text-gray-500 mb-1 block">{t("title")}</label>
-            <input
-              type="text"
-              value={store.title}
-              onChange={(e) => store.setTitle(e.target.value)}
-              placeholder={t("titlePlaceholder")}
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-violet-400"
-            />
-          </div>
-          <div>
-            <label className="text-xs text-gray-500 mb-1 block">{t("subtitle")}</label>
-            <input
-              type="text"
-              value={store.subtitle}
-              onChange={(e) => store.setSubtitle(e.target.value)}
-              placeholder={t("subtitlePlaceholder")}
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-violet-400"
-            />
-          </div>
-          <div className="flex gap-2">
-            <div className="flex-1">
-              <label className="text-xs text-gray-500 mb-1 block">{t("fontSize")}</label>
-              <input
-                type="number"
-                value={store.titleFontSize}
-                onChange={(e) => store.setTitleFontSize(Number(e.target.value))}
-                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-violet-400"
-              />
-            </div>
-            <div className="flex-1">
-              <label className="text-xs text-gray-500 mb-1 block">{t("fontColor")}</label>
-              <input
-                type="color"
-                value={store.titleColor}
-                onChange={(e) => store.setTitleColor(e.target.value)}
-                className="w-full h-9 border border-gray-200 rounded-lg cursor-pointer"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Background */}
-      <div className="p-4 border-b border-gray-100">
-        <h3 className="text-sm font-semibold text-gray-700 mb-3">
-          {t("panelBackground")}
-        </h3>
-        <div className="flex gap-2 mb-3">
-          <button
-            onClick={() => store.setBackgroundType("gradient")}
-            className={`flex-1 text-xs py-1.5 rounded-lg border transition-colors ${
-              store.backgroundType === "gradient"
-                ? "border-violet-400 bg-violet-50 text-violet-700"
-                : "border-gray-200 text-gray-500"
-            }`}
-          >
-            {t("bgGradient")}
-          </button>
-          <button
-            onClick={() => store.setBackgroundType("solid")}
-            className={`flex-1 text-xs py-1.5 rounded-lg border transition-colors ${
-              store.backgroundType === "solid"
-                ? "border-violet-400 bg-violet-50 text-violet-700"
-                : "border-gray-200 text-gray-500"
-            }`}
-          >
-            {t("bgSolid")}
-          </button>
-        </div>
-
-        {/* Auto-extract colors from screenshot */}
-        {store.screenshot && (
-          <button
-            onClick={handleAutoExtract}
-            className="w-full text-xs py-2 mb-3 rounded-lg border border-dashed border-violet-300 text-violet-600 hover:bg-violet-50 transition-colors"
-          >
-            🎨 {t("autoColor")}
-          </button>
-        )}
-
-        {store.backgroundType === "gradient" ? (
-          <div className="grid grid-cols-5 gap-1.5">
-            {gradients.map((g) => (
-              <button
-                key={g.id}
-                onClick={() => store.setGradientId(g.id)}
-                className={`h-8 rounded-md border-2 transition-all ${
-                  store.gradientId === g.id
-                    ? "border-violet-500 scale-110 shadow-sm"
-                    : "border-transparent hover:border-gray-300"
+              <Icon
+                className={`h-4 w-4 ${
+                  isActive ? "text-[#A78BFA]" : "text-text-secondary"
                 }`}
-                style={{ background: gradientToCSS(g) }}
-                title={g.name}
               />
-            ))}
-          </div>
-        ) : (
-          <input
-            type="color"
-            value={store.solidColor}
-            onChange={(e) => store.setSolidColor(e.target.value)}
-            className="w-full h-10 border border-gray-200 rounded-lg cursor-pointer"
-          />
-        )}
+              <span
+                className={`text-[9px] ${
+                  isActive ? "text-[#A78BFA]" : "text-text-secondary"
+                }`}
+              >
+                {d.label}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Zoom controls */}
-      <div className="p-4">
-        <h3 className="text-sm font-semibold text-gray-700 mb-3">
-          {t("panelZoom")}
-        </h3>
-        <div className="flex gap-2">
-          <button
-            onClick={() => store.setZoom(Math.max(0.25, store.zoom - 0.1))}
-            className="flex-1 text-sm py-1.5 border border-gray-200 rounded-lg hover:bg-gray-50"
-          >
-            −
-          </button>
-          <span className="flex-1 text-sm text-center py-1.5 text-gray-600">
-            {Math.round(store.zoom * 100)}%
-          </span>
-          <button
-            onClick={() => store.setZoom(Math.min(3, store.zoom + 0.1))}
-            className="flex-1 text-sm py-1.5 border border-gray-200 rounded-lg hover:bg-gray-50"
-          >
-            +
-          </button>
-        </div>
+      {/* Angle */}
+      <span className="text-[11px] text-text-secondary">{t("angle")}</span>
+      <div className="grid grid-cols-4 gap-1.5">
+        {anglePresets.map((a) => {
+          const isActive = a.value === selectedAngle;
+          return (
+            <button
+              key={a.label}
+              onClick={() => setSelectedAngle(a.value)}
+              className={`flex items-center justify-center h-7 rounded-md text-[11px] transition-colors ${
+                isActive
+                  ? "bg-[#7C3AED20] border border-[#7C3AED60] text-[#A78BFA] font-medium"
+                  : "bg-[#FFFFFF06] text-text-secondary hover:bg-[#FFFFFF0A]"
+              }`}
+            >
+              {a.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Divider */}
+      <div className="h-px bg-[#FFFFFF0A]" />
+
+      {/* TEXT */}
+      <span className="text-[10px] font-bold tracking-[1.5px] text-[#FFFFFF40]">
+        {t("panelText").toUpperCase()}
+      </span>
+      <input
+        type="text"
+        value={store.title}
+        onChange={(e) => store.setTitle(e.target.value)}
+        placeholder={t("title")}
+        className="h-8 px-2.5 rounded-[7px] bg-[#FFFFFF08] text-xs text-white placeholder-[#FFFFFF50] outline-none focus:ring-1 focus:ring-[#7C3AED60]"
+      />
+      <input
+        type="text"
+        value={store.subtitle}
+        onChange={(e) => store.setSubtitle(e.target.value)}
+        placeholder={t("subtitle")}
+        className="h-8 px-2.5 rounded-[7px] bg-[#FFFFFF08] text-xs text-[#FFFFFFAA] placeholder-[#FFFFFF50] outline-none focus:ring-1 focus:ring-[#7C3AED60]"
+      />
+
+      {/* Divider */}
+      <div className="h-px bg-[#FFFFFF0A]" />
+
+      {/* BACKGROUND */}
+      <span className="text-[10px] font-bold tracking-[1.5px] text-[#FFFFFF40]">
+        {t("panelBackground").toUpperCase()}
+      </span>
+      <div className="flex gap-1.5 flex-wrap">
+        {gradientSwatches.map((s) => {
+          const isActive = activeSwatchId === s.id;
+          const isSolid = "solid" in s;
+          const bg = isSolid
+            ? (s as { solid: string }).solid
+            : `linear-gradient(135deg, ${(s as { start: string }).start}, ${(s as { end: string }).end})`;
+          return (
+            <button
+              key={s.id}
+              onClick={() => {
+                setActiveSwatchId(s.id);
+                if (isSolid) {
+                  store.setBackgroundType("solid");
+                  store.setSolidColor((s as { solid: string }).solid);
+                } else {
+                  const gs = s as { start: string; end: string; gradientId: string | null };
+                  if (gs.gradientId) {
+                    store.setBackgroundType("gradient");
+                    store.setGradientId(gs.gradientId);
+                  } else {
+                    store.setCustomGradient(gs.start, gs.end);
+                  }
+                }
+              }}
+              className={`w-7 h-7 rounded-md transition-all ${
+                isActive
+                  ? "ring-2 ring-white"
+                  : "hover:ring-1 hover:ring-[#FFFFFF30]"
+              }`}
+              style={{
+                background: bg,
+                border: isSolid
+                  ? "1px solid rgba(255,255,255,0.1)"
+                  : undefined,
+              }}
+            />
+          );
+        })}
+        {/* Auto extract (pipette) */}
         <button
-          onClick={() => store.setZoom(1)}
-          className="w-full text-xs py-1.5 mt-2 border border-gray-200 rounded-lg hover:bg-gray-50 text-gray-500"
+          onClick={handleAutoExtract}
+          className={`flex items-center justify-center w-7 h-7 rounded-md border transition-colors ${
+            activeSwatchId === "auto"
+              ? "bg-[#FFFFFF12] border-[#7C3AED60] ring-2 ring-white"
+              : "bg-[#FFFFFF08] border-[#FFFFFF18] hover:bg-[#FFFFFF12]"
+          }`}
         >
-          {t("zoomFit")}
+          <Pipette className="h-3 w-3 text-text-secondary" />
         </button>
       </div>
+
+      {/* Divider */}
+      <div className="h-px bg-[#FFFFFF0A]" />
+
+      {/* ZOOM DETAIL */}
+      <span className="text-[10px] font-bold tracking-[1.5px] text-[#FFFFFF40]">
+        {t("zoomDetail").toUpperCase()}
+      </span>
+      <button className="flex items-center justify-center gap-1.5 h-8 rounded-[7px] bg-[#0C4A6E30] border border-[#22D3EE40] text-[11px] font-medium text-[#22D3EE] hover:bg-[#0C4A6E50] transition-colors">
+        <Search className="h-[13px] w-[13px]" />
+        <span>{t("addZoomRegion")}</span>
+      </button>
     </div>
   );
 }

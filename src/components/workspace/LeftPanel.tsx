@@ -1,14 +1,17 @@
 "use client";
 
+import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { useProjectStore } from "@/store/useProjectStore";
 import { templates } from "@/lib/canvas/templates";
+import { getPlatform } from "@/lib/export/platforms";
 import { Smartphone, Twitter, Camera, Search, Layers, LayoutGrid, MonitorSmartphone, Sparkles } from "lucide-react";
 
 const platformItems = [
-  { id: "appStoreIPhone69", label: "App Store (iOS)", icon: Smartphone },
-  { id: "googlePlayPhone", label: "Google Play", icon: Smartphone },
-  { id: "twitterX", label: "Twitter / X", icon: Twitter },
-  { id: "instagramFeed", label: "Instagram", icon: Camera },
+  { id: "appStoreIPhone69", label: "App Store (iOS)", icon: Smartphone, w: 1320, h: 2868 },
+  { id: "googlePlayPhone", label: "Google Play", icon: Smartphone, w: 1080, h: 1920 },
+  { id: "twitterX", label: "Twitter / X", icon: Twitter, w: 1200, h: 675 },
+  { id: "instagramFeed", label: "Instagram", icon: Camera, w: 1080, h: 1350 },
 ];
 
 const templateItems = [
@@ -25,24 +28,27 @@ const templateItems = [
 ];
 
 export default function LeftPanel() {
+  const t = useTranslations("workspace");
   const activeTemplateId = useProjectStore((s) => s.activeTemplateId);
   const setActiveTemplate = useProjectStore((s) => s.setActiveTemplate);
   const setCanvasSize = useProjectStore((s) => s.setCanvasSize);
+  const [activePlatformId, setActivePlatformId] = useState(platformItems[0].id);
 
   return (
     <div className="w-[240px] shrink-0 flex flex-col gap-3 bg-bg-panel border-r border-[#FFFFFF0A] p-3 overflow-y-auto">
       {/* TARGET PLATFORM */}
       <span className="text-[10px] font-bold tracking-[1.5px] text-[#FFFFFF40]">
-        TARGET PLATFORM
+        {t("targetPlatform").toUpperCase()}
       </span>
-      {platformItems.map((p, i) => {
-        const isActive = i === 0;
+      {platformItems.map((p) => {
+        const isActive = activePlatformId === p.id;
         const Icon = p.icon;
         return (
           <button
             key={p.id}
             onClick={() => {
-              /* TODO: platform switching */
+              setActivePlatformId(p.id);
+              setCanvasSize(p.w, p.h);
             }}
             className={`flex items-center gap-2 h-8 px-2.5 rounded-[7px] text-xs transition-colors ${
               isActive
@@ -61,7 +67,7 @@ export default function LeftPanel() {
 
       {/* COMPOSITION STYLE */}
       <span className="text-[10px] font-bold tracking-[1.5px] text-[#FFFFFF40]">
-        COMPOSITION STYLE
+        {t("compositionStyle").toUpperCase()}
       </span>
       <div className="flex flex-col gap-2 overflow-y-auto flex-1">
         {templateItems.map((tmpl) => {

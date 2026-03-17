@@ -25,7 +25,8 @@
       "Bash(npm:*)",
       "Bash(npx create-next-app@latest:*)",
       "Bash(wc:*)",
-      "Bash(npx next:*)"
+      "Bash(npx next:*)",
+      "Bash(npx tsc:*)"
     ]
   }
 }

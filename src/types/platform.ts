@@ -1,5 +1,6 @@
 export interface PlatformPreset {
   id: string;
+  name: string;
   nameKey: string;
   width: number;
   height: number;

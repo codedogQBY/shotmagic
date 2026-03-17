@@ -19,7 +19,10 @@ export default function CanvasStage({ stageRef }: CanvasStageProps) {
   const templateId = useProjectStore((s) => s.activeTemplateId);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const [containerSize, setContainerSize] = useState({ width: 800, height: 600 });
+  const [containerSize, setContainerSize] = useState({
+    width: 800,
+    height: 600,
+  });
 
   useEffect(() => {
     const updateSize = () => {
@@ -35,10 +38,9 @@ export default function CanvasStage({ stageRef }: CanvasStageProps) {
     return () => window.removeEventListener("resize", updateSize);
   }, []);
 
-  // Calculate scale to fit canvas in container
   const scaleX = containerSize.width / canvasWidth;
   const scaleY = containerSize.height / canvasHeight;
-  const fitScale = Math.min(scaleX, scaleY) * 0.9; // 90% of available space
+  const fitScale = Math.min(scaleX, scaleY) * 0.85;
   const displayScale = fitScale * zoom;
 
   const currentTemplate = getTemplate(templateId);
@@ -47,7 +49,7 @@ export default function CanvasStage({ stageRef }: CanvasStageProps) {
   return (
     <div
       ref={containerRef}
-      className="flex-1 flex items-center justify-center bg-gray-100 overflow-hidden relative"
+      className="flex-1 flex items-center justify-center overflow-hidden relative"
     >
       <div
         style={
@@ -60,6 +62,7 @@ export default function CanvasStage({ stageRef }: CanvasStageProps) {
         }
       >
         <div
+          className="rounded-[20px] overflow-hidden shadow-[0_16px_50px_rgba(0,0,0,0.3)]"
           style={
             perspective
               ? {

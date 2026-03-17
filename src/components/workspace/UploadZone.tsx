@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useProjectStore } from "@/store/useProjectStore";
 import { fileToObjectURL, getImageDimensions } from "@/lib/utils/imageLoader";
 import { isSupportedImage } from "@/lib/utils/detectType";
+import { Upload, Image } from "lucide-react";
 
 export default function UploadZone() {
   const t = useTranslations("workspace");
@@ -53,18 +54,20 @@ export default function UploadZone() {
 
   return (
     <div
-      className="flex flex-col items-center justify-center h-full min-h-[400px] border-2 border-dashed border-gray-300 rounded-2xl bg-gray-50 hover:bg-gray-100 hover:border-violet-400 transition-all cursor-pointer p-8"
+      className="flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed border-[#FFFFFF15] rounded-2xl bg-[#FFFFFF06] hover:bg-[#FFFFFF0A] hover:border-[#7C3AED60] transition-all cursor-pointer p-8"
       onDrop={onDrop}
       onDragOver={(e) => e.preventDefault()}
       onPaste={onPaste}
       onClick={() => document.getElementById("file-input")?.click()}
     >
-      <div className="text-6xl mb-4">📸</div>
-      <h3 className="text-xl font-semibold text-gray-700 mb-2">
+      <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-[#7C3AED20] mb-6">
+        <Upload className="h-8 w-8 text-[#A78BFA]" />
+      </div>
+      <h3 className="text-xl font-semibold text-white mb-2">
         {t("uploadTitle")}
       </h3>
-      <p className="text-gray-500 mb-4 text-center">{t("uploadDesc")}</p>
-      <p className="text-sm text-gray-400">{t("uploadHint")}</p>
+      <p className="text-text-secondary mb-4 text-center">{t("uploadDesc")}</p>
+      <p className="text-sm text-[#FFFFFF30]">{t("uploadHint")}</p>
       <input
         id="file-input"
         type="file"
