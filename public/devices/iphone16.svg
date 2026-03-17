@@ -1,0 +1,14 @@
+<svg width="280" height="564" viewBox="0 0 280 564" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- iPhone 16 Pro frame -->
+  <rect x="0" y="0" width="280" height="564" rx="40" fill="#1a1a1a"/>
+  <rect x="4" y="4" width="272" height="556" rx="38" fill="#2a2a2a"/>
+  <!-- Screen area -->
+  <rect x="18" y="18" width="244" height="528" rx="28" fill="#000000"/>
+  <!-- Dynamic Island -->
+  <rect x="105" y="24" width="70" height="22" rx="11" fill="#1a1a1a"/>
+  <!-- Side button right -->
+  <rect x="278" y="120" width="3" height="60" rx="1.5" fill="#1a1a1a"/>
+  <!-- Volume buttons left -->
+  <rect x="-1" y="140" width="3" height="36" rx="1.5" fill="#1a1a1a"/>
+  <rect x="-1" y="190" width="3" height="36" rx="1.5" fill="#1a1a1a"/>
+</svg>

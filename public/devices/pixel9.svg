@@ -1,0 +1,11 @@
+<svg width="280" height="564" viewBox="0 0 280 564" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pixel 9 frame -->
+  <rect x="0" y="0" width="280" height="564" rx="36" fill="#1a1a1a"/>
+  <rect x="4" y="4" width="272" height="556" rx="34" fill="#2a2a2a"/>
+  <!-- Screen area -->
+  <rect x="16" y="16" width="248" height="532" rx="24" fill="#000000"/>
+  <!-- Camera hole -->
+  <circle cx="140" cy="28" r="8" fill="#1a1a1a"/>
+  <!-- Side button -->
+  <rect x="278" y="140" width="3" height="50" rx="1.5" fill="#1a1a1a"/>
+</svg>

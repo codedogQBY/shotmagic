@@ -1,0 +1,9 @@
+<svg width="480" height="624" viewBox="0 0 480 624" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- iPad Pro frame -->
+  <rect x="0" y="0" width="480" height="624" rx="28" fill="#1a1a1a"/>
+  <rect x="4" y="4" width="472" height="616" rx="26" fill="#2a2a2a"/>
+  <!-- Screen area -->
+  <rect x="24" y="24" width="432" height="576" rx="8" fill="#000000"/>
+  <!-- Camera -->
+  <circle cx="240" cy="14" r="4" fill="#333"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="800" height="480" viewBox="0 0 800 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- MacBook Pro frame -->
+  <!-- Screen lid -->
+  <rect x="48" y="0" width="704" height="448" rx="12" fill="#2a2a2a"/>
+  <rect x="52" y="4" width="696" height="440" rx="10" fill="#1a1a1a"/>
+  <!-- Screen area -->
+  <rect x="68" y="20" width="664" height="415" rx="4" fill="#000000"/>
+  <!-- Camera -->
+  <circle cx="400" cy="10" r="3" fill="#333"/>
+  <!-- Bottom base -->
+  <path d="M0 448 C0 448 30 448 48 448 L752 448 C770 448 800 448 800 448 L800 460 C800 472 788 480 776 480 L24 480 C12 480 0 472 0 460 Z" fill="#2a2a2a"/>
+  <!-- Trackpad indent -->
+  <rect x="300" y="450" width="200" height="2" rx="1" fill="#444"/>
+</svg>
